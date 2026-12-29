@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cds-hazard-curve-bootstrapper"
+version = "0.1.0"
+description = "Credit Default Swap (CDS) hazard-rate curve bootstrapper, survival probabilities, RPV01, protection/premium legs & CS01"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kai Teng (TurkeyKai)" }]
+
+[project.scripts]
+cds-hazard-curve-bootstrapper = "cds_bootstrap.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

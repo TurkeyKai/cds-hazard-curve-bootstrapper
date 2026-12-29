@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>CDS Hazard Curve &amp; Pricing Report</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(135deg,#fdfaf5,#fff4e6,#fae8d0);color:#3d2b1f;margin:0;padding:32px;}
+.wrap{max-width:960px;margin:0 auto;background:#fffcf8;border:1px solid #efd8c2;border-radius:18px;padding:32px;}
+h1{color:#7c2d12;margin-top:0;} h2{color:#9a3412;border-bottom:1px solid #efd8c2;padding-bottom:6px;}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0;}
+.kpi{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px;}
+.kpi .lbl{font-size:12px;color:#7c2d12;text-transform:uppercase;} .kpi .val{font-size:21px;font-weight:700;color:#c2410c;margin-top:4px;}
+table{width:100%;border-collapse:collapse;margin-top:12px;} th,td{padding:9px 12px;border-bottom:1px solid #f3e2cf;text-align:left;} th{background:#fff4e6;color:#7c2d12;}
+</style></head><body><div class="wrap">
+<h1>CDS Hazard-Rate Curve &amp; Credit Derivatives Report</h1>
+<div class="kpis">
+  <div class="kpi"><div class="lbl">5Y Par Spread</div><div class="val">125.0 bps</div></div>
+  <div class="kpi"><div class="lbl">5Y RPV01</div><div class="val">4.326</div></div>
+  <div class="kpi"><div class="lbl">5Y MTM (100bp Cpn)</div><div class="val">$10,816</div></div>
+  <div class="kpi"><div class="lbl">CS01 ($1M Notional)</div><div class="val">$433</div></div>
+</div>
+<h2>Bootstrapped Survival Curve S(t)</h2>
+<svg viewBox="0 0 760 260" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="260" rx="12" fill="#fffcf8" stroke="#efd8c2"/><polyline points="56.0,24.0 73.0,24.5 90.0,25.1 107.0,25.6 124.0,26.1 141.0,27.0 158.0,27.9 175.0,28.8 192.0,29.6 209.0,30.5 226.0,31.4 243.0,32.3 260.0,33.1 277.0,34.5 294.0,35.9 311.0,37.2 328.0,38.6 345.0,39.9 362.0,41.2 379.0,42.5 396.0,43.8 413.0,45.3 430.0,46.8 447.0,48.3 464.0,49.8 481.0,51.3 498.0,52.7 515.0,54.2 532.0,55.6 549.0,57.2 566.0,58.7 583.0,60.3 600.0,61.8 617.0,63.3 634.0,64.8 651.0,66.3 668.0,67.8 685.0,69.3 702.0,70.7 719.0,72.1 736.0,73.6" fill="none" stroke="#c2410c" stroke-width="2.8"/><text x="380.0" y="250" text-anchor="middle" font-size="12" fill="#6b5545">Implied Risk-Neutral Survival Probability S(t) (0 to 10Y)</text></svg>
+<h2>Piecewise-Constant Hazard Pillars</h2>
+<table><thead><tr><th>Tenor</th><th>Forward Hazard &lambda;</th><th>Survival S(T)</th><th>Cumulative PD</th></tr></thead>
+<tbody><tr><td><strong>1Y</strong></td><td>1.078%</td><td>98.93%</td><td>1.07%</td></tr><tr><td><strong>3Y</strong></td><td>1.846%</td><td>95.34%</td><td>4.66%</td></tr><tr><td><strong>5Y</strong></td><td>2.945%</td><td>89.89%</td><td>10.11%</td></tr><tr><td><strong>7Y</strong></td><td>3.459%</td><td>83.88%</td><td>16.12%</td></tr><tr><td><strong>10Y</strong></td><td>3.855%</td><td>74.72%</td><td>25.28%</td></tr></tbody></table>
+</div></body></html>
