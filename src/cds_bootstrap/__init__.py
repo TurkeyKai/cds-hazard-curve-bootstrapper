@@ -8,6 +8,7 @@ from .engine import (
     demo_cds_quotes,
     price_cds,
 )
+from .lm_studio import CDSDeskMemo, generate_cds_desk_memo
 from .report import generate_html_report
 
 __all__ = [
@@ -17,5 +18,7 @@ __all__ = [
     "bootstrap_hazard_curve",
     "price_cds",
     "demo_cds_quotes",
+    "CDSDeskMemo",
+    "generate_cds_desk_memo",
     "generate_html_report",
 ]
