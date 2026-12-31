@@ -2,11 +2,21 @@
 
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
-from cds_bootstrap import CDSQuote, bootstrap_hazard_curve, demo_cds_quotes, generate_html_report, price_cds
+from cds_bootstrap import (
+    CDSQuote,
+    bootstrap_hazard_curve,
+    demo_cds_quotes,
+    generate_cds_desk_memo,
+    generate_html_report,
+    price_cds,
+)
+from cds_bootstrap.cli import main as cli_main
 
 
 class TestCDSBootstrap(unittest.TestCase):
@@ -50,6 +60,32 @@ class TestCDSBootstrap(unittest.TestCase):
             self.assertTrue(out.exists())
             self.assertIn("<svg", doc)
             self.assertIn("CDS Hazard-Rate Curve", doc)
+
+    def test_lm_studio_cds_memo_live_mock(self) -> None:
+        curve = bootstrap_hazard_curve(demo_cds_quotes())
+        val5y = price_cds(curve, 5.0, 100.0)
+        fake = MagicMock()
+        fake.__enter__.return_value = fake
+        fake.read.return_value = json.dumps(
+            {"model": "qwen2.5-14b", "choices": [{"message": {"content": "5Y CDS trades above 100bp coupon with positive upfront."}}]}
+        ).encode("utf-8")
+        with patch("urllib.request.urlopen", return_value=fake):
+            memo = generate_cds_desk_memo(curve, val5y)
+        self.assertEqual(memo.source, "lm_studio")
+        self.assertIn("100bp", memo.memo)
+
+    def test_lm_studio_cds_memo_offline_fallback(self) -> None:
+        curve = bootstrap_hazard_curve(demo_cds_quotes())
+        val5y = price_cds(curve, 5.0, 100.0)
+        with patch("urllib.request.urlopen", side_effect=OSError("offline")):
+            memo = generate_cds_desk_memo(curve, val5y, base_url="http://127.0.0.1:9/v1")
+        self.assertEqual(memo.source, "offline_fallback")
+        self.assertIn("Jump-to-Default", memo.memo)
+
+    def test_cli_with_lm_studio_flag(self) -> None:
+        with patch("urllib.request.urlopen", side_effect=OSError("offline")):
+            rc = cli_main(["--recovery", "0.40", "--lm-studio"])
+        self.assertEqual(rc, 0)
 
 
 if __name__ == "__main__":
